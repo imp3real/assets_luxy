@@ -581,11 +581,17 @@
   .confirm:active { transform: scale(.985); }
 
   .fine {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
     text-align: center;
     font-size: 11px;
     color: #6f6090;
     margin-top: 10px;
   }
+
+  .fine svg { width: 12px; height: 12px; flex: none; }
 
   /* ---------- toast ---------- */
   .toast {
@@ -676,7 +682,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
       Install App
     </button>
-    <p class="fine">60 minutes free · No card required</p>
+    <p class="fine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.4"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>Encrypted · 60 minutes free · No card required</p>
   </div>
 </div>
 
