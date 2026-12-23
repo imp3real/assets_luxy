@@ -475,11 +475,27 @@
   }
 
   .offer-main {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
     font-size: 21px;
     font-weight: 800;
     letter-spacing: -.015em;
     color: #fff;
     line-height: 1;
+  }
+
+  .offer-old {
+    position: relative;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: #9a89b8;
+    text-decoration: line-through;
+    text-decoration-color: #ff5fd0;
+    text-decoration-thickness: 1.6px;
+    text-decoration-skip-ink: none;
+    white-space: nowrap;
   }
 
   .offer-sub {
@@ -659,7 +675,7 @@
     </div>
     <div class="offer">
       <div>
-        <div class="offer-main">60 mins</div>
+        <div class="offer-main"><span>2 hours</span><span class="offer-old" id="mOld">₹1,299</span></div>
         <div class="offer-sub">Video call · 1 on 1</div>
       </div>
       <span class="offer-free">Free</span>
@@ -682,7 +698,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
       Install App
     </button>
-    <p class="fine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.4"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>Encrypted · 60 minutes free · No card required</p>
+    <p class="fine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.4"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>Encrypted · 2 hours free · No card required</p>
   </div>
 </div>
 
@@ -697,18 +713,18 @@
   const img = (file) => LOCAL + file;
 
   const CREATORS = [
-    { name: "Aditi Verma",     flag: "in", tags: "Wellness · Yoga",     photos: 248, likes: 12000, online: true, file: "IMG_7281728.png" },
-    { name: "Natasha K",       flag: "ru", tags: "Model · Lifestyle",   photos: 201, likes: 21000, online: true, file: "IMG_20261223_215545_307.jpg" },
-    { name: "Pragati Singh",   flag: "in", tags: "Beauty · Dance",      photos: 312, likes: 18000, online: true, file: "IMG_20261223_215545_415.jpg" },
-    { name: "Sofia V",         flag: "ru", tags: "Art · Fashion",       photos: 174, likes: 15000, online: true, file: "IMG_20261223_215545_485.jpg" },
-    { name: "Priya Sharma",    flag: "in", tags: "Lifestyle · Travel",  photos: 226, likes: 11000, online: true, file: "IMG_20261223_215545_660.jpg" },
-    { name: "Alina M",         flag: "ru", tags: "Model · Fitness",     photos: 189, likes: 17000, online: true, file: "IMG_20261223_215545_692.jpg" },
-    { name: "Ayesha Khan",     flag: "pk", tags: "Beauty · Wellness",   photos: 264, likes: 13000, online: true, file: "IMG_20261223_215546_055.jpg" },
-    { name: "Elena K",         flag: "ru", tags: "Fashion · Dance",     photos: 158, likes: 14000, online: true, file: "IMG_20261223_215546_161.jpg" },
-    { name: "Nusrat Jahan",    flag: "bd", tags: "Dance · Lifestyle",   photos: 302, likes: 16000, online: true, file: "IMG_20261223_215548_614.jpg" },
-    { name: "Riya Sen",        flag: "in", tags: "Art · Wellness",      photos: 211, likes: 9000,  online: true, file: "IMG_20261223_215554_529.jpg" },
-    { name: "Zoya Malik",      flag: "pk", tags: "Model · Beauty",      photos: 192, likes: 12500, online: true, file: "IMG_20261223_215556_490.jpg" },
-    { name: "Daria S",         flag: "ru", tags: "Travel · Fashion",    photos: 147, likes: 10500, online: true, file: "IMG_20261223_215901_926.jpg" },
+    { name: "Aditi Verma",     flag: "in", price: 1299, tags: "Wellness · Yoga",     photos: 248, likes: 12000, online: true, file: "IMG_7281728.png" },
+    { name: "Natasha K",       flag: "ru", price: 2599, tags: "Model · Lifestyle",   photos: 201, likes: 21000, online: true, file: "IMG_20261223_215545_307.jpg" },
+    { name: "Pragati Singh",   flag: "in", price: 899,  tags: "Beauty · Dance",      photos: 312, likes: 18000, online: true, file: "IMG_20261223_215545_415.jpg" },
+    { name: "Sofia V",         flag: "ru", price: 2199, tags: "Art · Fashion",       photos: 174, likes: 15000, online: true, file: "IMG_20261223_215545_485.jpg" },
+    { name: "Priya Sharma",    flag: "in", price: 599,  tags: "Lifestyle · Travel",  photos: 226, likes: 11000, online: true, file: "IMG_20261223_215545_660.jpg" },
+    { name: "Alina M",         flag: "ru", price: 1899, tags: "Model · Fitness",     photos: 189, likes: 17000, online: true, file: "IMG_20261223_215545_692.jpg" },
+    { name: "Ayesha Khan",     flag: "pk", price: 1499, tags: "Beauty · Wellness",   photos: 264, likes: 13000, online: true, file: "IMG_20261223_215546_055.jpg" },
+    { name: "Elena K",         flag: "ru", price: 2399, tags: "Fashion · Dance",     photos: 158, likes: 14000, online: true, file: "IMG_20261223_215546_161.jpg" },
+    { name: "Nusrat Jahan",    flag: "bd", price: 1099, tags: "Dance · Lifestyle",   photos: 302, likes: 16000, online: true, file: "IMG_20261223_215548_614.jpg" },
+    { name: "Riya Sen",        flag: "in", price: 699,  tags: "Art · Wellness",      photos: 211, likes: 9000,  online: true, file: "IMG_20261223_215554_529.jpg" },
+    { name: "Zoya Malik",      flag: "pk", price: 1999, tags: "Model · Beauty",      photos: 192, likes: 12500, online: true, file: "IMG_20261223_215556_490.jpg" },
+    { name: "Daria S",         flag: "ru", price: 1699, tags: "Travel · Fashion",    photos: 147, likes: 10500, online: true, file: "IMG_20261223_215901_926.jpg" },
   ];
 
   // flags drawn inline — windows shows "IN"/"RU" letters for flag emoji, so no emoji here
@@ -752,6 +768,7 @@
   const audioSub = document.getElementById("audioSub");
   const audioTime = document.getElementById("audioTime");
   const installBtn = document.getElementById("installBtn");
+  const mOld = document.getElementById("mOld");
 
   const fmt = (n) => (n >= 1000 ? Math.round(n / 1000) + "k" : String(n));
   let activeCreator = null;
@@ -802,6 +819,7 @@
     mImg.alt = c.name;
     mName.textContent = c.name;
     mTags.innerHTML = `${flag(c.flag)}<span class="tagtext"> ${escapeHtml(c.tags)}</span>`;
+    mOld.textContent = "₹" + c.price.toLocaleString("en-IN");
     stopAudio();
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
